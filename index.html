@@ -92,6 +92,10 @@
       display: block;
     }
 
+    .hidden {
+      display: none !important;
+    }
+
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(12px); }
       to { opacity: 1; transform: translateY(0); }
@@ -789,8 +793,24 @@
           </div>
         </div>
         <button id="start-btn" class="btn-primary" type="button">Start Quiz</button>
+
+        <!-- TEACHER SIGN-IN — students don't see this; unlocks Manage Questions -->
+        <div id="teacher-signin" class="teacher-signin">
+          <details class="token-box">
+            <summary>🔑 Teacher sign in</summary>
+            <div class="token-inner">
+              <p class="token-hint">
+                Enter your GitHub <em>Personal Access Token</em> to unlock question management.
+                Students never need this — it's only to publish your edits to all players.
+              </p>
+              <input id="token-input" type="password" placeholder="ghp_..." autocomplete="off" />
+              <button id="token-save-btn" class="btn-sm" type="button">Sign in</button>
+            </div>
+          </details>
+        </div>
+
         <div style="margin-top: 12px;">
-          <button id="manage-btn" class="btn-ghost" type="button">📚 Manage Questions</button>
+          <button id="manage-btn" class="btn-ghost hidden" type="button">📚 Manage Questions</button>
         </div>
 
         <!-- QR CODE - shown on desktop/projector so students can scan -->
@@ -825,18 +845,6 @@
             <button id="bank-add-btn" class="btn-primary" type="button">+ Add Question</button>
           </div>
         </div>
-        <details class="token-box">
-          <summary>🔑 Teacher connection (publish to all players)</summary>
-          <div class="token-inner">
-            <p class="token-hint">
-              Enter a GitHub <em>Personal Access Token</em> to publish your edits to the cloud so
-              every player's phone fetches them automatically. The token is stored only in this
-              browser.
-            </p>
-            <input id="token-input" type="password" placeholder="ghp_..." autocomplete="off" />
-            <button id="token-save-btn" class="btn-sm" type="button">Save Token</button>
-          </div>
-        </details>
         <div id="bank-list" class="bank-list"></div>
       </div>
     </section>
@@ -1573,10 +1581,12 @@
         // Published successfully — cloud is now the source of truth again.
         localStorage.setItem(MODIFIED_KEY, "synced");
         setSyncStatus("cloud", "☁️ Published — everyone will see this bank next session");
+        return true;
       } catch (e) {
         console.error("Publish failed:", e);
         setSyncStatus("error", "⚠️ Publish failed — " + e.message);
         alert("Publish to cloud failed: " + e.message);
+        return false;
       }
     }
 
@@ -1596,8 +1606,16 @@
       }
       localStorage.setItem(TOKEN_KEY, trimmed);
       setSyncStatus("syncing", "Token saved — testing connection…");
-      publishBank(trimmed).then(() => {
-        // If publish succeeded, status is already set to cloud.
+      publishBank(trimmed).then((ok) => {
+        if (!ok) {
+          // Invalid token — undo the sign-in so students stay locked out.
+          localStorage.removeItem(TOKEN_KEY);
+          return;
+        }
+        // Sign-in OK — unlock Manage Questions and open the bank.
+        $("manage-btn").classList.remove("hidden");
+        showScreen("bank");
+        renderBank();
       });
     }
 
@@ -1765,18 +1783,25 @@
     $("token-save-btn").addEventListener("click", () => {
       const val = $("token-input").value.trim();
       if (!val) {
+        // Sign out: clear token + hide Manage button
         localStorage.removeItem(TOKEN_KEY);
         setSyncStatus("local", "Token removed — changes stay local only");
         $("token-input").value = "";
+        $("manage-btn").classList.add("hidden");
         return;
       }
       saveToken(val);
       $("token-input").value = "";
     });
+
     // Pre-fill token input if one is saved
     (function () {
       const saved = localStorage.getItem(TOKEN_KEY);
-      if (saved) $("token-input").value = saved;
+      if (saved) {
+        $("token-input").value = saved;
+        // Teacher is signed in — reveal Manage Questions
+        $("manage-btn").classList.remove("hidden");
+      }
     })();
 
     // Editor
