@@ -4,8 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Marketing Quiz | Faculty Challenge</title>
-  <!-- QR code library (with offline fallback in the script below) -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <style>
     :root {
       --bg: #0f1220;
@@ -207,93 +205,6 @@
       gap: 12px;
     }
 
-    /* QR code section */
-    .qr-section {
-      margin-top: 28px;
-      padding-top: 24px;
-      border-top: 1px solid var(--border);
-    }
-
-    .qr-divider {
-      color: var(--muted);
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-bottom: 18px;
-    }
-
-    .qr-box {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-    }
-
-    #qrcode {
-      background: #ffffff;
-      padding: 12px;
-      border-radius: 12px;
-      display: inline-block;
-      line-height: 0;
-    }
-    #qrcode img,
-    #qrcode canvas {
-      display: block;
-      border-radius: 6px;
-    }
-
-    .qr-hint {
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .qr-url-row {
-      display: flex;
-      gap: 8px;
-      margin-top: 16px;
-      width: 100%;
-    }
-
-    .qr-url-row input {
-      flex: 1;
-      min-width: 0;
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 14px;
-      color: var(--text);
-      font-size: 0.9rem;
-    }
-
-    .qr-url-row input:focus {
-      outline: none;
-      border-color: var(--primary);
-    }
-
-    .btn-secondary {
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 10px;
-      padding: 10px 18px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: border-color 0.2s, background 0.2s;
-      white-space: nowrap;
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--primary);
-      background: rgba(99, 102, 241, 0.1);
-    }
-
-    .qr-note {
-      margin-top: 14px;
-      font-size: 0.8rem;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-
     /* Quiz header */
     .quiz-header {
       margin-bottom: 22px;
@@ -482,9 +393,6 @@
         min-width: 90px;
         padding: 12px 16px;
       }
-      .qr-url-row {
-        flex-direction: column;
-      }
     }
   </style>
 </head>
@@ -520,23 +428,6 @@
           </div>
         </div>
         <button id="start-btn" class="btn-primary" type="button">Start Quiz</button>
-
-        <!-- QR CODE -->
-        <div class="qr-section">
-          <div class="qr-divider">or play on your phone</div>
-          <div class="qr-box">
-            <div id="qrcode"></div>
-            <p class="qr-hint">Scan the QR code with your phone to open the quiz and start playing.</p>
-          </div>
-          <div class="qr-url-row">
-            <input id="qr-url" type="text" placeholder="e.g. https://your-site.com/marketing-quiz" spellcheck="false" />
-            <button id="qr-update-btn" class="btn-secondary" type="button">Update QR</button>
-          </div>
-          <p class="qr-note">
-            The QR points to the current page. Host this single file on any static site
-            (GitHub Pages, Netlify Drop…) or a local server, then share the QR with your players.
-          </p>
-        </div>
       </div>
     </section>
 
@@ -1083,45 +974,6 @@
       showScreen("results");
     }
 
-    // --- QR code ---------------------------------------------------------
-    function generateQR(url) {
-      const container = $("qrcode");
-      container.innerHTML = "";
-      if (typeof QRCode !== "undefined") {
-        new QRCode(container, {
-          text: url,
-          width: 190,
-          height: 190,
-          correctLevel: QRCode.CorrectLevel.H,
-        });
-      } else {
-        // Offline fallback: render via public QR image API
-        const img = document.createElement("img");
-        img.src =
-          "https://api.qrserver.com/v1/create-qr-code/?size=190x190&data=" +
-          encodeURIComponent(url);
-        img.alt = "QR code for " + url;
-        container.appendChild(img);
-      }
-    }
-
-    function initQR() {
-      const urlInput = $("qr-url");
-      urlInput.value = window.location.href;
-      generateQR(urlInput.value);
-
-      $("qr-update-btn").addEventListener("click", () => {
-        let raw = urlInput.value.trim();
-        if (!raw) return;
-        if (!/^https?:\/\//i.test(raw)) raw = "https://" + raw;
-        generateQR(raw);
-      });
-
-      urlInput.addEventListener("keydown", (e) => {
-        if (e.key === "Enter") $("qr-update-btn").click();
-      });
-    }
-
     // --- Event wiring ----------------------------------------------------
     $("start-btn").addEventListener("click", startSession);
     $("restart-btn").addEventListener("click", startSession);
@@ -1129,7 +981,6 @@
 
     // Show start screen on load
     showScreen("start");
-    initQR();
   </script>
 </body>
 </html>
