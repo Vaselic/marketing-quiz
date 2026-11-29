@@ -794,8 +794,8 @@
         </div>
         <button id="start-btn" class="btn-primary" type="button">Start Quiz</button>
 
-        <!-- TEACHER SIGN-IN — students don't see this; unlocks Manage Questions -->
-        <div id="teacher-signin" class="teacher-signin">
+        <!-- TEACHER SIGN-IN — hidden from students (see URL with #teacher); unlocks Manage Questions -->
+        <div id="teacher-signin" class="teacher-signin hidden">
           <details class="token-box">
             <summary>🔑 Teacher sign in</summary>
             <div class="token-inner">
@@ -1794,12 +1794,19 @@
       $("token-input").value = "";
     });
 
+    // Teacher view: only when the URL ends with "#teacher" do we show the
+    // sign-in panel. Students who open the plain URL (or scan the QR) get a
+    // clean player screen with no teacher controls.
+    const isTeacherUrl = window.location.hash.indexOf("teacher") !== -1;
+
     // Pre-fill token input if one is saved
     (function () {
       const saved = localStorage.getItem(TOKEN_KEY);
       if (saved) {
         $("token-input").value = saved;
-        // Teacher is signed in — reveal Manage Questions
+      }
+      // Teacher is signed in — reveal Manage Questions (teacher view only)
+      if (isTeacherUrl && saved) {
         $("manage-btn").classList.remove("hidden");
       }
     })();
@@ -1819,6 +1826,16 @@
 
     // --- Init ------------------------------------------------------------
     let currentBank = QUESTION_BANK;
+
+    // Show the sign-in panel only in teacher view (#teacher in URL).
+    if (isTeacherUrl) {
+      $("teacher-signin").classList.remove("hidden");
+      // If a token is already saved, reveal Manage Questions right away.
+      if (localStorage.getItem(TOKEN_KEY)) {
+        $("manage-btn").classList.remove("hidden");
+      }
+    }
+
     loadBank().then(() => {
       updateBankStat();
       renderBank();
