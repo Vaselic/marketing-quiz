@@ -2,6 +2,12 @@
 quiz.js
 style.css
 
+# Dev helper scripts & generated data (must never contain tokens)
+extract_bank.py
+push_gist.py
+questions.json
+token.txt
+
 # OS noise
 Thumbs.db
 .DS_Store
