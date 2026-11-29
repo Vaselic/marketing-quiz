@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Marketing Quiz | Faculty Challenge</title>
+  <!-- QR code library (with offline fallback in the script below) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <style>
     :root {
       --bg: #0f1220;
@@ -205,6 +207,47 @@
       gap: 12px;
     }
 
+    /* QR code section - shown only on large screens (projector/desktop),
+       hidden on phones so players don't see it after scanning */
+    .qr-section {
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .qr-divider {
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 18px;
+    }
+
+    .qr-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    #qrcode {
+      background: #ffffff;
+      padding: 12px;
+      border-radius: 12px;
+      display: inline-block;
+      line-height: 0;
+    }
+    #qrcode img,
+    #qrcode canvas {
+      display: block;
+      border-radius: 6px;
+    }
+
+    .qr-hint {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
     /* Quiz header */
     .quiz-header {
       margin-bottom: 22px;
@@ -394,6 +437,13 @@
         padding: 12px 16px;
       }
     }
+
+    /* Hide QR section on small screens (phones) */
+    @media (max-width: 768px) {
+      .qr-section {
+        display: none;
+      }
+    }
   </style>
 </head>
 <body>
@@ -428,6 +478,15 @@
           </div>
         </div>
         <button id="start-btn" class="btn-primary" type="button">Start Quiz</button>
+
+        <!-- QR CODE - shown on desktop/projector so students can scan -->
+        <div class="qr-section">
+          <div class="qr-divider">scan to play on your phone</div>
+          <div class="qr-box">
+            <div id="qrcode"></div>
+            <p class="qr-hint">Scan with your phone camera to open the quiz and start playing.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -974,6 +1033,35 @@
       showScreen("results");
     }
 
+    // --- QR code ---------------------------------------------------------
+    function generateQR(url) {
+      const container = $("qrcode");
+      if (!container) return;
+      container.innerHTML = "";
+      if (typeof QRCode !== "undefined") {
+        new QRCode(container, {
+          text: url,
+          width: 190,
+          height: 190,
+          correctLevel: QRCode.CorrectLevel.H,
+        });
+      } else {
+        // Offline fallback: render via public QR image API
+        const img = document.createElement("img");
+        img.src =
+          "https://api.qrserver.com/v1/create-qr-code/?size=190x190&data=" +
+          encodeURIComponent(url);
+        img.alt = "QR code for " + url;
+        container.appendChild(img);
+      }
+    }
+
+    function initQR() {
+      // Use the live GitHub Pages URL so the QR always points to the hosted game
+      const url = "https://vaselic.github.io/marketing-quiz/";
+      generateQR(url);
+    }
+
     // --- Event wiring ----------------------------------------------------
     $("start-btn").addEventListener("click", startSession);
     $("restart-btn").addEventListener("click", startSession);
@@ -981,6 +1069,7 @@
 
     // Show start screen on load
     showScreen("start");
+    initQR();
   </script>
 </body>
 </html>
