@@ -1440,6 +1440,7 @@
 
     // --- Question bank management ------------------------------------------
     const STORAGE_KEY = "marketingiq_question_bank_v1";
+    const MODIFIED_KEY = "marketingiq_bank_modified_v1";
     const TOKEN_KEY = "marketingiq_github_token_v1";
     const GIST_ID = "02a05a5443ed3fa102ddf25cbbeded00";
     const GIST_RAW_URL =
@@ -1463,7 +1464,14 @@
     }
 
     async function loadBank() {
-      // 1) Try cloud (gist) — always the freshest
+      // Decide whether the local bank contains un-published changes.
+      // If the user has no token and the local bank was modified, treat it as
+      // the source of truth — otherwise the cloud fetch would wipe their edits.
+      const token = localStorage.getItem(TOKEN_KEY);
+      const localModified = localStorage.getItem(MODIFIED_KEY);
+      const hasLocalEdits = !token && localModified && localModified !== "synced";
+
+      // 1) Try cloud (gist) — the freshest source when we can publish to it
       try {
         setSyncStatus("syncing", "Fetching latest questions from cloud…");
         const res = await fetch(GIST_API_URL, { cache: "no-store" });
@@ -1475,8 +1483,22 @@
         if (!content) throw new Error("No questions file in gist");
         const cloud = JSON.parse(content);
         if (Array.isArray(cloud) && cloud.length > 0) {
+          if (hasLocalEdits) {
+            // Keep the user's un-published local edits (e.g. questions added
+            // without a token). The cloud stays untouched until a token is set.
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved) {
+              const parsed = JSON.parse(saved);
+              if (Array.isArray(parsed) && parsed.length > 0) {
+                currentBank = parsed;
+              }
+            }
+            setSyncStatus("local", "📝 Showing your local edits — cloud has different questions (add a token to publish)");
+            return currentBank;
+          }
           currentBank = cloud;
           localStorage.setItem(STORAGE_KEY, JSON.stringify(currentBank));
+          localStorage.setItem(MODIFIED_KEY, "synced");
           setSyncStatus("cloud", "☁️ Cloud-synced — latest questions loaded");
           return currentBank;
         }
@@ -1515,8 +1537,13 @@
       // Publish to cloud if a token is set
       const token = localStorage.getItem(TOKEN_KEY);
       if (token) {
+        // Mark as modified until the publish confirms — so a reload mid-publish
+        // still keeps the local bank instead of reverting to the stale cloud.
+        localStorage.setItem(MODIFIED_KEY, new Date().toISOString());
         publishBank(token);
       } else {
+        // No token: keep these edits locally so they survive reloads.
+        localStorage.setItem(MODIFIED_KEY, new Date().toISOString());
         setSyncStatus("local", "Saved locally — add a GitHub token to share with everyone");
       }
     }
@@ -1543,6 +1570,8 @@
           const err = await res.json().catch(() => ({}));
           throw new Error(err.message || "HTTP " + res.status);
         }
+        // Published successfully — cloud is now the source of truth again.
+        localStorage.setItem(MODIFIED_KEY, "synced");
         setSyncStatus("cloud", "☁️ Published — everyone will see this bank next session");
       } catch (e) {
         console.error("Publish failed:", e);
@@ -1560,6 +1589,8 @@
       const trimmed = token.trim();
       if (!trimmed) {
         localStorage.removeItem(TOKEN_KEY);
+        // Keep the current local bank as source of truth after removing token.
+        localStorage.setItem(MODIFIED_KEY, new Date().toISOString());
         setSyncStatus("local", "Token removed — changes stay local only");
         return;
       }
