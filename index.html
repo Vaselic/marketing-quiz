@@ -444,6 +444,223 @@
         display: none;
       }
     }
+
+    /* Secondary button */
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 12px;
+      padding: 14px 22px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+    .btn-ghost:hover {
+      color: var(--text);
+      border-color: var(--primary);
+      background: rgba(99, 102, 241, 0.08);
+    }
+
+    /* Question bank screen */
+    .bank-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .bank-header h1 {
+      text-align: left;
+      margin-bottom: 4px;
+    }
+    .bank-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 20px 0 16px;
+    }
+    .bank-count {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .bank-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 56vh;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .bank-item {
+      display: flex;
+      gap: 12px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      align-items: flex-start;
+    }
+    .bank-item-num {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .bank-item-body {
+      flex: 1;
+      min-width: 0;
+    }
+    .bank-item-q {
+      font-weight: 600;
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+    .bank-item-opts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .bank-item-opts .opt {
+      font-size: 0.75rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 3px 10px;
+    }
+    .bank-item-opts .opt.correct {
+      border-color: rgba(34, 197, 94, 0.5);
+      color: #86efac;
+      background: var(--success-soft);
+    }
+    .bank-item-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .btn-sm {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px 14px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-sm:hover {
+      border-color: var(--primary);
+      color: var(--primary-hover);
+    }
+    .btn-sm.btn-danger:hover {
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+    .bank-empty {
+      color: var(--muted);
+      text-align: center;
+      padding: 30px 0;
+    }
+
+    /* Question editor overlay */
+    .editor-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 12, 22, 0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 24px;
+      animation: fadeIn 0.2s ease;
+    }
+    .editor-overlay.hidden {
+      display: none;
+    }
+    .editor-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    }
+    .editor-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    .editor-head h2 {
+      font-size: 1.2rem;
+    }
+    .editor-x {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 1.2rem;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+    .editor-x:hover {
+      color: var(--text);
+    }
+    .editor-field {
+      margin-bottom: 14px;
+    }
+    .editor-field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .opt-letter {
+      color: var(--primary-hover);
+      font-weight: 700;
+      margin-right: 2px;
+    }
+    .editor-field textarea,
+    .editor-field input,
+    .editor-field select {
+      width: 100%;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      padding: 10px 12px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      resize: vertical;
+    }
+    .editor-field textarea:focus,
+    .editor-field input:focus,
+    .editor-field select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+    .editor-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 8px;
+    }
   </style>
 </head>
 <body>
@@ -461,7 +678,7 @@
         <h1>MarketingIQ</h1>
         <p class="subtitle">
           Test your knowledge of marketing fundamentals. Each session draws
-          <strong>10 random questions</strong> from a bank of 40 — so every game is different.
+          <strong>10 random questions</strong> from the bank — so every game is different.
         </p>
         <div class="stats-row">
           <div class="stat">
@@ -469,7 +686,7 @@
             <span class="stat-label">Questions / session</span>
           </div>
           <div class="stat">
-            <span class="stat-value">40</span>
+            <span id="bank-size-stat" class="stat-value">40</span>
             <span class="stat-label">Question bank</span>
           </div>
           <div class="stat">
@@ -478,6 +695,9 @@
           </div>
         </div>
         <button id="start-btn" class="btn-primary" type="button">Start Quiz</button>
+        <div style="margin-top: 12px;">
+          <button id="manage-btn" class="btn-ghost" type="button">📚 Manage Questions</button>
+        </div>
 
         <!-- QR CODE - shown on desktop/projector so students can scan -->
         <div class="qr-section">
@@ -489,6 +709,48 @@
         </div>
       </div>
     </section>
+
+    <!-- QUESTION BANK SCREEN -->
+    <section id="bank-screen" class="screen">
+      <div class="card">
+        <div class="bank-header">
+          <div>
+            <div class="badge">Question Bank</div>
+            <h1>Manage Questions</h1>
+          </div>
+          <button id="bank-back-btn" class="btn-ghost" type="button">← Back</button>
+        </div>
+        <div class="bank-toolbar">
+          <span id="bank-count" class="bank-count"></span>
+          <button id="bank-add-btn" class="btn-primary" type="button">+ Add Question</button>
+        </div>
+        <div id="bank-list" class="bank-list"></div>
+      </div>
+    </section>
+
+    <!-- QUESTION EDITOR OVERLAY -->
+    <div id="editor-overlay" class="editor-overlay hidden">
+      <div class="editor-card">
+        <div class="editor-head">
+          <h2 id="editor-title">Add Question</h2>
+          <button id="editor-close-btn" class="editor-x" type="button" aria-label="Close">✕</button>
+        </div>
+        <div class="editor-field">
+          <label for="editor-question">Question</label>
+          <textarea id="editor-question" rows="2" placeholder="Enter the question text..."></textarea>
+        </div>
+        <div id="editor-options"></div>
+        <div class="editor-field">
+          <label>Correct answer</label>
+          <select id="editor-correct"></select>
+        </div>
+        <div class="editor-actions">
+          <button id="editor-cancel-btn" class="btn-ghost" type="button">Cancel</button>
+          <button id="editor-save-btn" class="btn-primary" type="button">Save Question</button>
+        </div>
+      </div>
+    </div>
+  </main>
 
     <!-- QUIZ SCREEN -->
     <section id="quiz-screen" class="screen">
@@ -893,6 +1155,7 @@
       start: $("start-screen"),
       quiz: $("quiz-screen"),
       results: $("results-screen"),
+      bank: $("bank-screen"),
     };
 
     function showScreen(name) {
@@ -911,7 +1174,7 @@
 
     // --- Quiz logic ---------------------------------------------------
     function startSession() {
-      sessionQuestions = shuffle(QUESTION_BANK).slice(0, QUESTIONS_PER_SESSION);
+      sessionQuestions = shuffle(currentBank).slice(0, QUESTIONS_PER_SESSION);
       currentIndex = 0;
       score = 0;
       correctCount = 0;
@@ -1062,10 +1325,216 @@
       generateQR(url);
     }
 
+    // --- Question bank management ------------------------------------------
+    const STORAGE_KEY = "marketingiq_question_bank_v1";
+
+    function loadBank() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            return parsed;
+          }
+        }
+      } catch (e) {
+        console.warn("Could not read saved question bank:", e);
+      }
+      return QUESTION_BANK;
+    }
+
+    function saveBank() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(currentBank));
+      } catch (e) {
+        console.warn("Could not save question bank:", e);
+        alert("Warning: could not save changes in this browser. They will be lost on reload.");
+      }
+      updateBankStat();
+    }
+
+    function updateBankStat() {
+      const stat = $("bank-size-stat");
+      if (stat) stat.textContent = currentBank.length;
+    }
+
+    function resetBank() {
+      if (confirm("Reset the question bank to the original 40 default questions? Your changes will be lost.")) {
+        currentBank = [...QUESTION_BANK];
+        saveBank();
+        renderBank();
+      }
+    }
+
+    function renderBank() {
+      const list = $("bank-list");
+      $("bank-count").textContent = `${currentBank.length} questions in bank`;
+      list.innerHTML = "";
+      if (currentBank.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "bank-empty";
+        empty.textContent = "No questions yet — click '+ Add Question' to create one.";
+        list.appendChild(empty);
+        return;
+      }
+      currentBank.forEach((q, i) => {
+        const item = document.createElement("div");
+        item.className = "bank-item";
+
+        const num = document.createElement("div");
+        num.className = "bank-item-num";
+        num.textContent = i + 1;
+
+        const body = document.createElement("div");
+        body.className = "bank-item-body";
+        const qText = document.createElement("div");
+        qText.className = "bank-item-q";
+        qText.textContent = q.question;
+        body.appendChild(qText);
+
+        const opts = document.createElement("div");
+        opts.className = "bank-item-opts";
+        q.options.forEach((opt, idx) => {
+          const span = document.createElement("span");
+          span.className = "opt" + (idx === q.correct ? " correct" : "");
+          span.textContent = `${String.fromCharCode(65 + idx)}. ${opt}`;
+          opts.appendChild(span);
+        });
+        body.appendChild(opts);
+
+        const actions = document.createElement("div");
+        actions.className = "bank-item-actions";
+        const editBtn = document.createElement("button");
+        editBtn.className = "btn-sm";
+        editBtn.type = "button";
+        editBtn.textContent = "Edit";
+        editBtn.addEventListener("click", () => openEditor(i));
+        const delBtn = document.createElement("button");
+        delBtn.className = "btn-sm btn-danger";
+        delBtn.type = "button";
+        delBtn.textContent = "Delete";
+        delBtn.addEventListener("click", () => deleteQuestion(i));
+        actions.append(editBtn, delBtn);
+
+        item.append(num, body, actions);
+        list.appendChild(item);
+      });
+    }
+
+    function deleteQuestion(index) {
+      if (confirm(`Delete question:\n\n"${currentBank[index].question}"`)) {
+        currentBank.splice(index, 1);
+        saveBank();
+        renderBank();
+      }
+    }
+
+    // --- Editor ------------------------------------------------------------
+    let editingIndex = -1;
+
+    function openEditor(index) {
+      editingIndex = index;
+      const isNew = index === -1;
+      const q = isNew ? { question: "", options: ["", "", "", ""], correct: 0 } : { ...currentBank[index] };
+
+      $("editor-title").textContent = isNew ? "Add Question" : "Edit Question";
+      $("editor-question").value = q.question;
+
+      // Build option inputs
+      const optionsWrap = $("editor-options");
+      optionsWrap.innerHTML = "";
+      q.options.forEach((opt, idx) => {
+        const field = document.createElement("div");
+        field.className = "editor-field";
+        const label = document.createElement("label");
+        label.innerHTML = `<span class="opt-letter">${String.fromCharCode(65 + idx)}</span> Option`;
+        const input = document.createElement("input");
+        input.type = "text";
+        input.value = opt;
+        input.dataset.optIndex = idx;
+        input.placeholder = `Enter option ${String.fromCharCode(65 + idx)}`;
+        field.append(label, input);
+        optionsWrap.appendChild(field);
+      });
+
+      // Build correct-answer selector
+      const select = $("editor-correct");
+      select.innerHTML = "";
+      q.options.forEach((_, idx) => {
+        const optEl = document.createElement("option");
+        optEl.value = idx;
+        optEl.textContent = `${String.fromCharCode(65 + idx)}`;
+        if (idx === q.correct) optEl.selected = true;
+        select.appendChild(optEl);
+      });
+
+      $("editor-overlay").classList.remove("hidden");
+      $("editor-question").focus();
+    }
+
+    function closeEditor() {
+      $("editor-overlay").classList.add("hidden");
+      editingIndex = -1;
+    }
+
+    function saveQuestion() {
+      const question = $("editor-question").value.trim();
+      const optionInputs = [...document.querySelectorAll("#editor-options input")];
+      const options = optionInputs.map((inp) => inp.value.trim());
+      const correct = Number($("editor-correct").value);
+
+      if (!question) {
+        alert("Please enter the question text.");
+        return;
+      }
+      if (options.some((o) => !o)) {
+        alert("All 4 options must be filled in.");
+        return;
+      }
+      if (correct < 0 || correct > options.length - 1) {
+        alert("Please select the correct answer.");
+        return;
+      }
+
+      if (editingIndex === -1) {
+        currentBank.push({ question, options, correct });
+      } else {
+        currentBank[editingIndex] = { question, options, correct };
+      }
+      saveBank();
+      renderBank();
+      closeEditor();
+    }
+
     // --- Event wiring ----------------------------------------------------
     $("start-btn").addEventListener("click", startSession);
     $("restart-btn").addEventListener("click", startSession);
     $("next-btn").addEventListener("click", nextQuestion);
+
+    // Bank navigation
+    $("manage-btn").addEventListener("click", () => {
+      showScreen("bank");
+      renderBank();
+    });
+    $("bank-back-btn").addEventListener("click", () => showScreen("start"));
+    $("bank-add-btn").addEventListener("click", () => openEditor(-1));
+
+    // Editor
+    $("editor-close-btn").addEventListener("click", closeEditor);
+    $("editor-cancel-btn").addEventListener("click", closeEditor);
+    $("editor-save-btn").addEventListener("click", saveQuestion);
+    $("editor-overlay").addEventListener("click", (e) => {
+      if (e.target === $("editor-overlay")) closeEditor();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !$("editor-overlay").classList.contains("hidden")) {
+        closeEditor();
+      }
+    });
+
+    // --- Init ------------------------------------------------------------
+    let currentBank = loadBank();
+    updateBankStat();
 
     // Show start screen on load
     showScreen("start");
