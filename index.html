@@ -1805,8 +1805,9 @@
       if (saved) {
         $("token-input").value = saved;
       }
-      // Teacher is signed in — reveal Manage Questions (teacher view only)
-      if (isTeacherUrl && saved) {
+      // Teacher is signed in — reveal Manage Questions on the home screen
+      // (works with or without "#teacher" in the URL).
+      if (saved) {
         $("manage-btn").classList.remove("hidden");
       }
     })();
@@ -1830,10 +1831,6 @@
     // Show the sign-in panel only in teacher view (#teacher in URL).
     if (isTeacherUrl) {
       $("teacher-signin").classList.remove("hidden");
-      // If a token is already saved, reveal Manage Questions right away.
-      if (localStorage.getItem(TOKEN_KEY)) {
-        $("manage-btn").classList.remove("hidden");
-      }
     }
 
     loadBank().then(() => {
