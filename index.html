@@ -795,7 +795,7 @@
         <button id="start-btn" class="btn-primary" type="button">Start Quiz</button>
 
         <div style="margin-top: 12px;">
-          <button id="manage-btn" class="btn-ghost" type="button">📚 Manage Questions</button>
+          <button id="manage-btn" class="btn-ghost hidden" type="button">📚 Manage Questions</button>
         </div>
 
         <!-- QR CODE - shown on desktop/projector so students can scan -->
@@ -1613,7 +1613,9 @@
           localStorage.removeItem(TOKEN_KEY);
           return;
         }
-        // Sign-in OK — hide the sign-in panel and open the bank.
+        // Sign-in OK — reveal Manage Questions, hide the sign-in panel,
+        // and open the bank.
+        $("manage-btn").classList.remove("hidden");
         $("teacher-signin").classList.add("hidden");
         showScreen("bank");
         renderBank();
@@ -1792,6 +1794,7 @@
         setSyncStatus("local", "Token removed — changes stay local only");
         $("token-input").value = "";
         $("teacher-signin").classList.remove("hidden");
+        $("manage-btn").classList.add("hidden");
         return;
       }
       saveToken(val);
@@ -1801,6 +1804,13 @@
     // Pre-fill token input if one is saved
     (function () {
       const saved = localStorage.getItem(TOKEN_KEY);
+      // Manage Questions is for teachers only: show it when a token is
+      // saved on this device, or when the URL has "#teacher" (used to
+      // reach the sign-in panel on a brand-new teacher device).
+      const teacherUrl = window.location.hash.indexOf("teacher") !== -1;
+      if (saved || teacherUrl) {
+        $("manage-btn").classList.remove("hidden");
+      }
       if (saved) {
         $("token-input").value = saved;
         // Teacher already signed in — hide the sign-in panel inside the bank screen.
