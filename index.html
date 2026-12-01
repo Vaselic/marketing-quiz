@@ -88,8 +88,24 @@
       display: none;
       animation: fadeIn 0.35s ease;
     }
+
+    /* Fixed full-viewport screens: the active screen becomes a fixed
+       overlay that centers its card and scrolls internally if the card is
+       taller than the phone screen. margin:auto keeps the card centered
+       when it fits and keeps the top reachable when it overflows. */
     .screen.active {
-      display: block;
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 16px;
+    }
+    .screen.active > .card {
+      margin: auto;
+      width: 100%;
+      max-width: 640px;
     }
 
     .hidden {
